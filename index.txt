@@ -1,0 +1,413 @@
+<?php session_start(); ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroMarket - Home</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Optional: Smooth scroll -->
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="font-sans bg-gray-50 text-gray-800">
+
+<!-- Hero Section -->
+<section class="relative bg-cover bg-center h-[100vh]" style="background-image:url('http://localhost/AgroMarket/assets/images/farm.jpg')">
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+
+  <!-- Navbar -->
+  <header class="absolute top-0 left-0 w-full z-30">
+    <div class="container mx-auto flex justify-between items-center px-6 py-4 text-white">
+      <h1 class="text-2xl font-bold flex items-center gap-2">
+        <i class="fas fa-tractor text-yellow-300 animate-bounce"></i> AgroMarket
+      </h1>
+
+      <nav>
+        <ul class="flex gap-6 font-medium">
+          <li><a href="#hero" class="hover:text-yellow-300 transition"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="views/market.php" class="hover:text-yellow-300 transition"><i class="fas fa-store"></i> Market</a></li>
+          <li><a href="views/login.php" class="hover:text-yellow-300 transition"><i class="fas fa-user"></i> Login</a></li>
+          <li><a href="views/cart.php" class="hover:text-yellow-300 transition"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Content -->
+  <div class="relative flex items-center justify-center h-full text-center px-6">
+    <div class="max-w-3xl text-white">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 text-yellow-400 drop-shadow-lg">
+        Fresh From Farm to You
+      </h1>
+      <p class="text-lg md:text-xl mb-8 text-gray-100 drop-shadow-md">
+        Organic • Sustainable • Fair Trade. <br>
+        Support farmers and bring healthy food directly to your table.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="views/market.php" class="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-3 rounded-full font-semibold shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-center gap-2">
+          <i class="fas fa-store"></i> Explore Market
+        </a>
+        <a href="views/login.php" class="border-2 border-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-green-700 transition duration-300 flex items-center justify-center gap-2">
+          <i class="fas fa-user-plus"></i> Join Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-white text-center">
+  <h2 class="text-3xl md:text-4xl font-bold text-green-700 mb-16">Why Choose AgroMarket?</h2>
+  <div class="container mx-auto grid gap-10 md:grid-cols-3 px-6">
+    <div class="bg-green-50 p-8 rounded-lg shadow hover:shadow-xl transition transform hover:-translate-y-2 duration-300">
+      <h3 class="text-xl font-semibold text-yellow-600 mb-4 flex justify-center items-center gap-2">
+        <i class="fas fa-seedling animate-pulse"></i> Organic Produce
+      </h3>
+      <p class="text-gray-700">All crops are grown naturally without harmful chemicals or pesticides.</p>
+    </div>
+    <div class="bg-green-50 p-8 rounded-lg shadow hover:shadow-xl transition transform hover:-translate-y-2 duration-300">
+      <h3 class="text-xl font-semibold text-yellow-600 mb-4 flex justify-center items-center gap-2">
+        <i class="fas fa-tractor animate-pulse"></i> Direct from Farmers
+      </h3>
+      <p class="text-gray-700">Support local farmers by purchasing directly without middlemen.</p>
+    </div>
+    <div class="bg-green-50 p-8 rounded-lg shadow hover:shadow-xl transition transform hover:-translate-y-2 duration-300">
+      <h3 class="text-xl font-semibold text-yellow-600 mb-4 flex justify-center items-center gap-2">
+        <i class="fas fa-shipping-fast animate-pulse"></i> Fast Delivery
+      </h3>
+      <p class="text-gray-700">Fresh fruits, vegetables, and grains delivered straight to your doorstep.</p>
+    </div>
+  </div>
+</section>
+
+<!-- About Farmers Section -->
+<section class="py-20 bg-green-100 text-center">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <h2 class="text-3xl md:text-4xl font-bold text-green-700 mb-8">About Our Farmers</h2>
+    <p class="text-lg md:text-xl leading-relaxed text-gray-800">
+      At <strong>AgroMarket</strong>, we work with farmers who practice sustainable and organic farming methods.  
+      Our farmers are dedicated to growing healthy crops while protecting the environment.  
+      Every product you buy helps them earn a fair income and support their families.  
+      Together, we are building a healthier food system for future generations.
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-green-700 text-white text-center py-6">
+  <p>&copy; <?php echo date("Y"); ?> AgroMarket. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
+
+
+<?php
+session_start();
+
+// Sample products array (replace with DB query later)
+$products = [
+    ['id' => 1, 'name' => 'Fresh Apples', 'price' => 120, 'image' => 'assets/images/product1.jpg'],
+    ['id' => 2, 'name' => 'Organic Tomatoes', 'price' => 80, 'image' => 'assets/images/product2.jpg'],
+    ['id' => 3, 'name' => 'Natural Honey', 'price' => 250, 'image' => 'assets/images/product3.jpg'],
+    ['id' => 4, 'name' => 'Green Spinach', 'price' => 40, 'image' => 'assets/images/product4.jpg']
+];
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroMarket - Market</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+
+<!-- Navbar -->
+<header class="bg-green-700 text-white py-4">
+  <div class="container mx-auto flex justify-between items-center px-6">
+    <h1 class="text-2xl font-bold flex items-center gap-2">
+      <i class="fas fa-tractor text-yellow-300 animate-bounce"></i> AgroMarket
+    </h1>
+    <nav>
+      <ul class="flex gap-6 font-medium">
+        <li><a href="index.php" class="hover:text-yellow-300 transition"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="market.php" class="hover:text-yellow-300 transition"><i class="fas fa-store"></i> Market</a></li>
+        <li><a href="login.php" class="hover:text-yellow-300 transition"><i class="fas fa-user"></i> Login</a></li>
+        <li><a href="cart" class="hover:text-yellow-300 transition"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Page Header -->
+<section class="bg-green-100 py-12 text-center">
+  <h2 class="text-4xl font-bold text-green-700">Our Fresh Products</h2>
+  <p class="text-gray-700 mt-2">Buy directly from farmers. Fresh & Organic!</p>
+</section>
+
+<!-- Products Grid -->
+<section class="py-16">
+  <div class="container mx-auto px-6 grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    <?php foreach($products as $product): ?>
+      <div class="bg-white rounded-lg shadow hover:shadow-xl transition transform hover:-translate-y-2 duration-300 p-4 text-center">
+        <img src="<?php echo $product['image']; ?>" alt="<?php echo $product['name']; ?>" class="w-full h-48 object-cover rounded mb-4">
+        <h3 class="text-xl font-semibold mb-2"><?php echo $product['name']; ?></h3>
+        <p class="text-green-700 font-bold mb-4">₹<?php echo $product['price']; ?></p>
+        <a href="cart.php?add=<?php echo $product['id']; ?>" class="inline-flex items-center justify-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-full font-semibold transition duration-300">
+          <i class="fas fa-cart-plus"></i> Add to Cart
+        </a>
+      </div>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-green-700 text-white text-center py-6">
+  <p>&copy; <?php echo date("Y"); ?> AgroMarket. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+1️⃣ users
+
+Stores farmers, customers & delivery persons.
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(255),
+    role ENUM('farmer','customer','delivery'),
+    phone VARCHAR(15),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+2️⃣ products
+
+Stores farmer products.
+
+CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    farmer_id INT,
+    name VARCHAR(100),
+    price DECIMAL(10,2),
+    quantity INT,
+    image VARCHAR(255),
+    description TEXT,
+    FOREIGN KEY (farmer_id) REFERENCES users(id)
+);
+
+3️⃣ orders
+
+Stores customer orders.
+
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT,
+    total_price DECIMAL(10,2),
+    status VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (customer_id) REFERENCES users(id)
+);
+
+4️⃣ order_items
+
+Stores products inside each order.
+
+CREATE TABLE order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    price DECIMAL(10,2),
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+5️⃣ deliveries 🚚 (NEW)
+CREATE TABLE deliveries (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT,
+    delivery_person_id INT,
+    status ENUM('assigned','picked','on_the_way','delivered'),
+    assigned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    delivered_at TIMESTAMP NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (delivery_person_id) REFERENCES users(id)
+);  i have already agromarket database ,this is my database used in this project create model and controller by this database
+
+
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgroMarket</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+<!-- Navbar -->
+<header class="bg-green-700 text-white py-4 shadow-md">
+  <div class="container mx-auto flex justify-between items-center px-6">
+
+    <h1 class="text-2xl font-bold flex items-center gap-2">
+      <i class="fas fa-seedling text-yellow-300 animate-pulse"></i>
+      AgroMarket
+    </h1>
+
+    <nav>
+      <ul class="flex gap-6 font-medium">
+
+        <!-- Public Links -->
+        <li>
+          <a href="../views/index.php" class="hover:text-yellow-300 transition">
+            <i class="fas fa-home"></i> Home
+          </a>
+        </li>
+
+        <li>
+          <a href="../views/market.php" class="hover:text-yellow-300 transition">
+            <i class="fas fa-store"></i> Market
+          </a>
+        </li>
+
+        <li>
+          <a href="../views/cart.php" class="hover:text-yellow-300 transition">
+            <i class="fas fa-shopping-cart"></i> Cart
+          </a>
+        </li>
+
+        <!-- IF LOGGED-IN -->
+        <?php if (isset($_SESSION['user_id'])): ?>
+
+            <!-- ROLE: FARMER -->
+            <?php if ($_SESSION['role'] === 'farmer'): ?>
+                <li>
+                  <a href="../views/dashboard.php" class="hover:text-yellow-300 transition">
+                    <i class="fas fa-warehouse"></i> Dashboard
+                  </a>
+                </li>
+            <?php endif; ?>
+
+            <!-- ROLE: DELIVERY -->
+            <?php if ($_SESSION['role'] === 'delivery'): ?>
+                <li>
+                  <a href="../views/delivery_dashboard.php" class="hover:text-yellow-300 transition">
+                    <i class="fas fa-motorcycle"></i> Delivery
+                  </a>
+                </li>
+            <?php endif; ?>
+
+            <!-- USER NAME -->
+            <li>
+                <span class="text-yellow-300 font-semibold flex items-center gap-1">
+                    <i class="fas fa-user-circle"></i>
+                    <?= $_SESSION['name']; ?>
+                </span>
+            </li>
+
+            <!-- LOGOUT -->
+            <li>
+                <a href="../controllers/userController.php?logout=true"
+                   class="hover:text-red-300 transition flex items-center gap-1">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </li>
+
+        <!-- IF NOT LOGGED-IN -->
+        <?php else: ?>
+            <li>
+              <a href="../views/login_customer.php" class="hover:text-yellow-300 transition">
+                <i class="fas fa-user"></i> Login
+              </a>
+            </li>
+            <li>
+              <a href="../views/register.php" class="hover:text-yellow-300 transition">
+                <i class="fas fa-user-plus"></i> Register
+              </a>
+            </li>
+        <?php endif; ?>
+
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<!-- Page container -->
+<div class="container mx-auto px-6 py-6">
+
+
+
+<section class="py-10 bg-white">
+    <h2 class="text-center text-3xl font-bold text-green-700">Popular Categories</h2>
+
+    <div class="max-w-6xl mx-auto mt-10 grid grid-cols-4 gap-6 px-4">
+
+        <a href="/agromarket/customer/categories/vegetables.php" class="group">
+            <div class="bg-green-100 p-6 rounded-xl shadow hover:bg-green-200 transition text-center">
+                <i class="fas fa-carrot text-4xl text-green-700"></i>
+                <h3 class="mt-3 text-xl font-semibold">Vegetables</h3>
+            </div>
+        </a>
+
+        <a href="/agromarket/customer/categories/fruits.php" class="group">
+            <div class="bg-red-100 p-6 rounded-xl shadow hover:bg-red-200 transition text-center">
+                <i class="fas fa-apple-alt text-4xl text-red-700"></i>
+                <h3 class="mt-3 text-xl font-semibold">Fruits</h3>
+            </div>
+        </a>
+
+        <a href="/agromarket/customer/categories/milk.php" class="group">
+            <div class="bg-yellow-100 p-6 rounded-xl shadow hover:bg-yellow-200 transition text-center">
+                <i class="fas fa-cheese text-4xl text-yellow-700"></i>
+                <h3 class="mt-3 text-xl font-semibold">Milk Products</h3>
+            </div>
+        </a>
+
+        <a href="/agromarket/customer/categories/grains.php" class="group">
+            <div class="bg-orange-100 p-6 rounded-xl shadow hover:bg-orange-200 transition text-center">
+                <i class="fas fa-wheat-awn text-4xl text-orange-700"></i>
+                <h3 class="mt-3 text-xl font-semibold">Grains</h3>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<?php include('includes/footer.php'); ?>
+
